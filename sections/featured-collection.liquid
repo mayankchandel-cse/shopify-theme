@@ -1,0 +1,65 @@
+<section class="featured-collection">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <h2>{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    {%- assign collection = collections[section.settings.collection] -%}
+    {%- if collection != blank and collection.products.size > 0 -%}
+      <div class="product-grid">
+        {%- for product in collection.products limit: section.settings.products_to_show -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+      <p class="featured-collection-more">
+        <a href="{{ collection.url }}">{{ 'sections.featured_collection.view_all' | t }}</a>
+      </p>
+    {%- else -%}
+      <p>Demo note: add products to a collection and pick it in this section's settings to see them here.</p>
+      <div class="product-grid">
+        {%- for i in (1..4) -%}
+          <article class="product-card product-card-placeholder">
+            <div class="product-card-media" aria-hidden="true"></div>
+            <h3>Sample product {{ i }}</h3>
+            <p>Demo product — $19.99</p>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

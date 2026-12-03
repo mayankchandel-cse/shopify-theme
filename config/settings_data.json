@@ -1,0 +1,45 @@
+{
+    "current": {
+        "announcement_text": "Demo store \u2014 free shipping on sample orders over $50",
+        "color_accent": "#2563eb",
+        "color_background": "#ffffff",
+        "color_text": "#1a1a1a",
+        "content_for_index": [],
+        "font_body": "work_sans_n4",
+        "font_heading": "work_sans_n7",
+        "logo_width": 120,
+        "sections": {
+            "footer": {
+                "settings": {},
+                "type": "footer"
+            },
+            "header": {
+                "settings": {},
+                "type": "header"
+            }
+        },
+        "show_announcement": true
+    },
+    "presets": [
+        {
+            "name": "Default",
+            "sections": {
+                "footer": {
+                    "settings": {},
+                    "type": "footer"
+                },
+                "header": {
+                    "settings": {},
+                    "type": "header"
+                }
+            },
+            "settings": {
+                "announcement_text": "Demo store \u2014 free shipping on sample orders over $50",
+                "color_accent": "#2563eb",
+                "color_background": "#ffffff",
+                "color_text": "#1a1a1a",
+                "show_announcement": true
+            }
+        }
+    ]
+}

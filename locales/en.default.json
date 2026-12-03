@@ -1,0 +1,48 @@
+{
+    "collections": {
+        "general": {
+            "items": "{{ count }} products",
+            "no_products": "No products found in this collection."
+        }
+    },
+    "general": {
+        "accessibility": {
+            "close": "Close",
+            "open_menu": "Open menu",
+            "skip_to_content": "Skip to content"
+        },
+        "cart": {
+            "cart": "Cart"
+        },
+        "meta": {
+            "page": "Page {{ page }}"
+        },
+        "search": {
+            "search": "Search"
+        }
+    },
+    "products": {
+        "product": {
+            "add_to_cart": "Add to cart",
+            "from": "From {{ price }}",
+            "quantity": "Quantity",
+            "regular_price": "Regular price",
+            "sale_price": "Sale price",
+            "sold_out": "Sold out"
+        }
+    },
+    "sections": {
+        "featured_collection": {
+            "view_all": "View all"
+        },
+        "footer": {
+            "copyright": "All rights reserved."
+        },
+        "header": {
+            "menu": "Menu"
+        },
+        "hero": {
+            "shop_now": "Shop now"
+        }
+    }
+}

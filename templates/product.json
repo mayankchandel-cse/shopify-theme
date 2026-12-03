@@ -1,0 +1,14 @@
+{
+    "order": [
+        "main-product"
+    ],
+    "sections": {
+        "main-product": {
+            "settings": {
+                "show_quantity_selector": true,
+                "show_vendor": true
+            },
+            "type": "main-product"
+        }
+    }
+}

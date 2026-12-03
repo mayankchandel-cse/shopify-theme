@@ -1,0 +1,92 @@
+[
+    {
+        "name": "theme_info",
+        "theme_author": "Demo Store",
+        "theme_documentation_url": "https://example.com",
+        "theme_name": "Demo Store Theme",
+        "theme_support_url": "https://example.com",
+        "theme_version": "1.0.0"
+    },
+    {
+        "name": "Colors",
+        "settings": [
+            {
+                "default": "#ffffff",
+                "id": "color_background",
+                "label": "Background",
+                "type": "color"
+            },
+            {
+                "default": "#1a1a1a",
+                "id": "color_text",
+                "label": "Text",
+                "type": "color"
+            },
+            {
+                "default": "#2563eb",
+                "id": "color_accent",
+                "label": "Accent",
+                "type": "color"
+            }
+        ]
+    },
+    {
+        "name": "Header",
+        "settings": [
+            {
+                "id": "logo",
+                "label": "Logo",
+                "type": "image_picker"
+            },
+            {
+                "default": 120,
+                "id": "logo_width",
+                "label": "Logo width",
+                "max": 250,
+                "min": 50,
+                "step": 10,
+                "type": "range",
+                "unit": "px"
+            },
+            {
+                "id": "favicon",
+                "label": "Favicon",
+                "type": "image_picker"
+            }
+        ]
+    },
+    {
+        "name": "Announcement bar",
+        "settings": [
+            {
+                "default": true,
+                "id": "show_announcement",
+                "label": "Show announcement bar",
+                "type": "checkbox"
+            },
+            {
+                "default": "Demo store \u2014 free shipping on sample orders over $50",
+                "id": "announcement_text",
+                "label": "Announcement text",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "Typography",
+        "settings": [
+            {
+                "default": "work_sans_n4",
+                "id": "font_body",
+                "label": "Body font",
+                "type": "font_picker"
+            },
+            {
+                "default": "work_sans_n7",
+                "id": "font_heading",
+                "label": "Heading font",
+                "type": "font_picker"
+            }
+        ]
+    }
+]

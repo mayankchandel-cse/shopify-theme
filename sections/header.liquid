@@ -1,0 +1,63 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: section.settings.logo_width | image_tag: alt: shop.name, widths: '100, 200, 300' }}
+      {%- else -%}
+        <span class="site-logo-text">{{ shop.name | default: 'Demo Store' }}</span>
+      {%- endif -%}
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="MainMenu" data-menu-toggle>
+      {{ 'sections.header.menu' | t }}
+    </button>
+
+    <nav class="main-menu" id="MainMenu" aria-label="Main">
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- else -%}
+        <a href="{{ routes.root_url }}">Home</a>
+        <a href="{{ routes.all_products_collection_url }}">All products</a>
+        <a href="{{ routes.cart_url }}">{{ 'general.cart.cart' | t }} ({{ cart.item_count }})</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header-actions">
+      <a href="{{ routes.search_url }}" class="header-search">{{ 'general.search.search' | t }}</a>
+      <a href="{{ routes.cart_url }}" class="header-cart">
+        {{ 'general.cart.cart' | t }} ({{ cart.item_count }})
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+<section class="product-page">
+  <div class="container product-layout">
+    <div class="product-media">
+      {%- if product.featured_image != blank -%}
+        {{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.featured_image.alt, widths: '400, 700, 1000' }}
+      {%- else -%}
+        <div class="product-media-placeholder" aria-hidden="true">Demo product image</div>
+      {%- endif -%}
+    </div>
+
+    <div class="product-info">
+      {%- if section.settings.show_vendor and product.vendor != blank -%}
+        <p class="product-vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      <h1>{{ product.title }}</h1>
+      <p class="product-price">{{ product.price | money }}</p>
+
+      {%- if product.description != blank -%}
+        <div class="product-description rte">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- form 'product', product, id: 'ProductForm', class: 'product-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        {%- if section.settings.show_quantity_selector -%}
+          <label for="Quantity">{{ 'products.product.quantity' | t }}</label>
+          <input type="number" id="Quantity" name="quantity" value="1" min="1">
+        {%- endif -%}
+
+        <button type="submit" class="button button-primary" {% unless product.available %}disabled{% endunless %}>
+          {%- if product.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_selector",
+      "label": "Show quantity selector",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

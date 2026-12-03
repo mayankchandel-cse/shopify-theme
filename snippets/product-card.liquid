@@ -1,0 +1,27 @@
+{%- comment -%}
+  product-card
+  Expects: product (a Shopify product object)
+  Renders a linked card with image, title, vendor and price.
+{%- endcomment -%}
+<article class="product-card">
+  <a class="product-card-link" href="{{ product.url }}">
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.featured_image.alt, widths: '300, 600', loading: 'lazy' }}
+    {%- else -%}
+      <span class="product-card-media" aria-hidden="true"></span>
+    {%- endif -%}
+    <h3>{{ product.title }}</h3>
+  </a>
+  {%- if product.vendor != blank -%}
+    <p class="product-card-vendor">{{ product.vendor }}</p>
+  {%- endif -%}
+  <p class="product-card-price">
+    {%- if product.compare_at_price > product.price -%}
+      <s>{{ product.compare_at_price | money }}</s>
+    {%- endif -%}
+    {{ product.price | money }}
+  </p>
+  {%- unless product.available -%}
+    <p class="product-card-sold-out">{{ 'products.product.sold_out' | t }}</p>
+  {%- endunless -%}
+</article>

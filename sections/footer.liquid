@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p><strong>{{ shop.name | default: 'Demo Store' }}</strong></p>
+      {%- if section.settings.footer_text != blank -%}
+        <p>{{ section.settings.footer_text }}</p>
+      {%- else -%}
+        <p>Demo store — sample content only. No real products are sold here.</p>
+      {%- endif -%}
+    </div>
+
+    <nav class="footer-menu" aria-label="Footer">
+      {%- for link in linklists[section.settings.footer_menu].links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <p class="footer-copyright">
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Demo Store' }}. {{ 'sections.footer.copyright' | t }}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "footer_text",
+      "label": "Footer text",
+      "default": "Demo store — sample content only. No real products are sold here."
+    },
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Footer menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

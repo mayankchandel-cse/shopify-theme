@@ -1,0 +1,25 @@
+{
+    "order": [
+        "hero",
+        "featured-collection"
+    ],
+    "sections": {
+        "featured-collection": {
+            "settings": {
+                "collection": "all",
+                "products_to_show": 4,
+                "title": "Featured products"
+            },
+            "type": "featured-collection"
+        },
+        "hero": {
+            "settings": {
+                "button_label": "Shop sample products",
+                "button_link": "/collections/all",
+                "heading": "Welcome to the Demo Store",
+                "subheading": "Sample products, sample prices \u2014 a minimal theme to show how a Shopify store is put together."
+            },
+            "type": "hero"
+        }
+    }
+}
